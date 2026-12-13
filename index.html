@@ -4,57 +4,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#17251c">
-<title>ОСТРОВ — LAST SURVIVOR</title>
+<title>LAST SURVIVOR 3D</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#17251c;color:white;font-family:Arial;overflow:hidden;touch-action:none}
-#game{display:block;width:100vw;height:100dvh;background:#557b48}
-#hud{position:absolute;top:8px;left:8px;right:8px;pointer-events:none}
-.panel{background:#101b18dd;border:1px solid #71866c;border-radius:12px;padding:9px;margin-bottom:6px}
-.stats{display:flex;gap:8px;justify-content:space-between;font-size:12px}
-.bar{height:7px;background:#333;border-radius:8px;margin-top:4px;overflow:hidden}
-.fill{height:100%;width:100%;background:#65d66d}
-#inventory{font-size:12px;line-height:1.6}
-#controls{position:absolute;bottom:18px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:end}
+body{margin:0;overflow:hidden;background:#18241d;color:white;font-family:Arial;touch-action:none}
+canvas{display:block}
+#hud{position:absolute;top:10px;left:10px;right:10px;pointer-events:none}
+.panel{background:#101b18dd;border:1px solid #71866c;border-radius:12px;padding:10px;margin-bottom:7px}
+.stats{display:flex;justify-content:space-between;font-size:12px;gap:5px}
+.bar{height:7px;background:#333;border-radius:10px;margin-top:5px;overflow:hidden}
+.fill{height:100%;background:#60d878;width:100%}
+#resources{font-size:12px}
+#controls{position:absolute;bottom:20px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:end}
 #joy{width:125px;height:125px;border-radius:50%;background:#ffffff30;border:2px solid #ffffff80;position:relative;touch-action:none}
-#stick{width:48px;height:48px;background:#ffffffa0;border-radius:50%;position:absolute;left:36px;top:36px}
+#stick{width:48px;height:48px;border-radius:50%;background:#ffffffb0;position:absolute;left:36px;top:36px}
 .actions{display:grid;grid-template-columns:repeat(2,65px);gap:9px}
-button{border:1px solid #ffffff80;border-radius:13px;background:#17251ddd;color:white;font-weight:bold;padding:13px 5px;font-size:12px;touch-action:none}
-button:active{background:#587b45}
+button{border:1px solid #ffffff80;border-radius:13px;background:#17251ddd;color:white;font-weight:bold;padding:14px 5px;font-size:12px;touch-action:none}
 #message{position:absolute;top:43%;width:100%;text-align:center;font-weight:bold;text-shadow:0 2px 5px black;pointer-events:none}
-#menu{position:absolute;inset:0;background:#101b18ee;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}
-#menu button{font-size:17px;padding:16px 30px}
-.hidden{display:none!important}
+#menu{position:absolute;inset:0;background:#101b18ed;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;z-index:5}
+#menu button{font-size:18px;padding:18px 30px;background:#376d43}
+#hint{font-size:13px;color:#ccc;line-height:1.6}
 </style>
 </head>
 <body>
-<canvas id="game"></canvas>
-
 <div id="menu">
  <div>
-  <h1>🏝️ ОСТРОВ</h1>
-  <h2>LAST SURVIVOR</h2>
-  <p>Ты оказался один на заброшенном острове.</p>
-  <p>Собирай ресурсы. Ищи еду. Выживай.</p>
-  <button id="start">НАЧАТЬ ВЫЖИВАНИЕ</button>
+  <h1 style="font-size:38px">🏝️ LAST SURVIVOR</h1>
+  <h2>3D SURVIVAL</h2>
+  <p>Ты оказался в заброшенном лесу.</p>
+  <p id="hint">Исследуй территорию.<br>Собирай ресурсы. Остерегайся зомби.</p>
+  <button id="start">НАЧАТЬ ИГРУ</button>
  </div>
 </div>
 
 <div id="hud">
  <div class="panel">
   <div class="stats">
-   <span>❤️ <span id="hp">100</span></span>
-   <span>🍗 <span id="food">100</span></span>
-   <span>💧 <span id="water">100</span></span>
-   <span>☀️ <span id="day">День 1</span></span>
+   <span>❤️ <b id="hp">100</b></span>
+   <span>🍗 <b id="food">100</b></span>
+   <span>💧 <b id="water">100</b></span>
+   <span>☀️ День <b id="day">1</b></span>
   </div>
   <div class="bar"><div class="fill" id="healthbar"></div></div>
  </div>
- <div class="panel" id="inventory">
-  🎒 Дерево: <span id="wood">0</span> |
-  Камень: <span id="stone">0</span> |
-  Ягоды: <span id="berries">0</span>
+ <div class="panel" id="resources">
+  🪵 Дерево: <b id="wood">0</b> |
+  🪨 Камень: <b id="stone">0</b> |
+  🫐 Ягоды: <b id="berries">0</b>
  </div>
 </div>
 
@@ -63,241 +59,335 @@ button:active{background:#587b45}
 <div id="controls">
  <div id="joy"><div id="stick"></div></div>
  <div class="actions">
-  <button id="action">⛏️ СОБРАТЬ</button>
+  <button id="attack">⚔️ АТАКА</button>
+  <button id="collect">🪓 СБОР</button>
   <button id="eat">🍓 ЕСТЬ</button>
-  <button id="drink">💧 ПИТЬ</button>
-  <button id="save">💾 СОХРАНИТЬ</button>
+  <button id="save">💾 SAVE</button>
  </div>
 </div>
 
-<script>
-const canvas=document.getElementById("game");
-const ctx=canvas.getContext("2d");
-let W,H,scale=1;
-function resize(){
- W=canvas.width=innerWidth*devicePixelRatio;
- H=canvas.height=innerHeight*devicePixelRatio;
- scale=devicePixelRatio;
-}
-resize();addEventListener("resize",resize);
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-const world={w:2200,h:2200};
-let player={x:1100,y:1100,hp:100,food:100,water:100};
-let bag={wood:0,stone:0,berries:0};
-let objects=[],enemies=[];
-let started=false,dead=false;
-let day=1,clock=0;
-let message="",messageTimer=0;
-let joy={x:0,y:0};
-let keys={};
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x91b6c0);
+scene.fog=new THREE.Fog(0x91b6c0,35,115);
 
-function random(min,max){return Math.random()*(max-min)+min}
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,300);
+const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:"low-power"});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.shadowMap.enabled=false;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
 
-function createWorld(){
- objects=[];enemies=[];
- for(let i=0;i<100;i++){
-  let types=["tree","tree","stone","berry","water"];
-  let type=types[Math.floor(Math.random()*types.length)];
-  objects.push({x:random(80,2120),y:random(80,2120),type,alive:true});
- }
- for(let i=0;i<12;i++){
-  enemies.push({x:random(100,2100),y:random(100,2100),hp:50});
- }
-}
-createWorld();
+scene.add(new THREE.HemisphereLight(0xcce8ff,0x40502d,2));
+const sun=new THREE.DirectionalLight(0xffedc4,2);
+sun.position.set(-20,35,20);
+scene.add(sun);
 
-function say(t){
- message=t;messageTimer=2;
- document.getElementById("message").textContent=t;
-}
-function updateHUD(){
- for(let k of ["hp","food","water","wood","stone","berries"])
- document.getElementById(k).textContent=
- Math.floor(player[k]??bag[k]);
- document.getElementById("healthbar").style.width=player.hp+"%";
- document.getElementById("day").textContent="День "+day;
-}
+const mat=(color)=>new THREE.MeshStandardMaterial({color,roughness:1});
 
-function draw(){
- ctx.setTransform(scale,0,0,scale,0,0);
- let sw=innerWidth,sh=innerHeight;
- let camX=player.x-sw/2,camY=player.y-sh/2;
- ctx.fillStyle="#557b48";ctx.fillRect(0,0,sw,sh);
+const grass=mat(0x567d40);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),grass);
+ground.rotation.x=-Math.PI/2;
+ground.position.y=-.12;
+scene.add(ground);
 
- // земля
- for(let x=Math.floor(camX/90)*90;x<camX+sw+90;x+=90){
-  for(let y=Math.floor(camY/90)*90;y<camY+sh+90;y+=90){
-   ctx.fillStyle=((x+y)/90)%2?"#62834e":"#5b7c49";
-   ctx.fillRect(x-camX,y-camY,90,90);
-  }
- }
+const grid=new THREE.GridHelper(200,80,0x466738,0x527640);
+grid.position.y=-.1;
+scene.add(grid);
 
- // вода у края острова
- ctx.fillStyle="#397c91";
- ctx.fillRect(-camX,-camY,world.w,25);
- ctx.fillRect(-camX,world.h-camY,world.w,25);
- ctx.fillRect(-camX,-camY,25,world.h);
- ctx.fillRect(world.w-camX,-camY,25,world.h);
+const player=new THREE.Group();
+scene.add(player);
 
- for(let o of objects){
-  if(!o.alive)continue;
-  let x=o.x-camX,y=o.y-camY;
-  if(x<-40||y<-40||x>sw+40||y>sh+40)continue;
-  ctx.font="29px Arial";ctx.textAlign="center";
-  ctx.fillText({tree:"🌳",stone:"🪨",berry:"🫐",water:"💧"}[o.type],x,y);
- }
- for(let e of enemies){
-  ctx.font="30px Arial";ctx.textAlign="center";
-  ctx.fillText("🧟",e.x-camX,e.y-camY);
- }
- ctx.font="32px Arial";
- ctx.fillText("🧍",player.x-camX,player.y-camY);
- ctx.textAlign="left";
+const skin=mat(0xe4b28b);
+const clothes=mat(0x344c39);
+const pants=mat(0x263344);
+const dark=mat(0x20252a);
+
+function box(parent,w,h,d,material,x,y,z){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+ m.position.set(x,y,z);
+ parent.add(m);
+ return m;
 }
 
+// Персонаж
+const body=box(player,.65,.85,.35,clothes,0,1.05,0);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.25,10,8),skin);
+head.position.y=1.65;
+player.add(head);
+const legs=[];
+for(let s of [-1,1]){
+ const leg=box(player,.23,.65,.25,pants,s*.18,.36,0);
+ legs.push(leg);
+ box(player,.24,.22,.38,dark,s*.18,.11,.06);
+ const arm=box(player,.18,.65,.2,clothes,s*.42,1.08,0);
+}
+player.position.set(0,0,0);
+
+// Деревья
+const trees=[];
+const resources=[];
+function tree(x,z){
+ const g=new THREE.Group();
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.3,2,7),mat(0x79502e));
+ trunk.position.y=1;
+ g.add(trunk);
+ for(let i=0;i<3;i++){
+  const crown=new THREE.Mesh(new THREE.ConeGeometry(1.25-i*.18,2,7),mat(i%2?0x28552e:0x376b36));
+  crown.position.y=2.1+i*.7;
+  g.add(crown);
+ }
+ g.position.set(x,0,z);
+ scene.add(g);
+ trees.push({group:g,x,z,alive:true});
+}
+for(let i=0;i<65;i++){
+ let x=(Math.random()-.5)*95;
+ let z=(Math.random()-.5)*95;
+ if(Math.hypot(x,z)<8)continue;
+ tree(x,z);
+}
+
+// Камни и ягоды
+function resource(x,z,type){
+ const g=new THREE.Group();
+ let mesh;
+ if(type==="stone"){
+  mesh=new THREE.Mesh(new THREE.DodecahedronGeometry(.65,0),mat(0x818b8c));
+  mesh.position.y=.4;
+ }else{
+  mesh=new THREE.Mesh(new THREE.SphereGeometry(.4,8,7),mat(0x713c91));
+  mesh.position.y=.4;
+ }
+ g.add(mesh);
+ g.position.set(x,0,z);
+ scene.add(g);
+ resources.push({group:g,x,z,type,alive:true});
+}
+for(let i=0;i<35;i++){
+ let x=(Math.random()-.5)*85;
+ let z=(Math.random()-.5)*85;
+ resource(x,z,Math.random()>.5?"stone":"berry");
+}
+
+// Зомби
+const zombies=[];
+const zombieMat=mat(0x577c4b);
+const zombieSkin=mat(0x91a36b);
+function zombie(x,z){
+ const g=new THREE.Group();
+ box(g,.65,.9,.4,zombieMat,0,1,0);
+ const h=new THREE.Mesh(new THREE.SphereGeometry(.25,9,8),zombieSkin);
+ h.position.y=1.62;g.add(h);
+ for(let s of [-1,1]){
+  box(g,.22,.65,.24,zombieMat,s*.18,.38,0);
+ }
+ g.position.set(x,0,z);
+ scene.add(g);
+ zombies.push({group:g,x,z,hp:100,attack:0});
+}
+for(let i=0;i<10;i++)zombie((Math.random()-.5)*70,(Math.random()-.5)*70);
+
+const inventory={wood:0,stone:0,berries:0};
+let hp=100,food=100,water=100,day=1,elapsed=0;
+let running=false,dead=false;
+let moving=false,attackCooldown=0;
+let joystick={x:0,y:0};
+let last=performance.now();
+
+function say(text){
+ const el=document.getElementById("message");
+ el.textContent=text;
+ clearTimeout(say.timer);
+ say.timer=setTimeout(()=>el.textContent="",1800);
+}
+function hud(){
+ for(const k of ["wood","stone","berries"])
+ document.getElementById(k).textContent=inventory[k];
+ document.getElementById("hp").textContent=Math.ceil(hp);
+ document.getElementById("food").textContent=Math.ceil(food);
+ document.getElementById("water").textContent=Math.ceil(water);
+ document.getElementById("day").textContent=day;
+ document.getElementById("healthbar").style.width=hp+"%";
+}
 function nearest(list,range){
  let best=null,dist=range;
- for(let o of list){
+ for(const o of list){
   if(!o.alive)continue;
-  let d=Math.hypot(o.x-player.x,o.y-player.y);
-  if(d<dist){best=o;dist=d}
+  const d=Math.hypot(player.position.x-o.x,player.position.z-o.z);
+  if(d<dist){dist=d;best=o}
  }
  return best;
 }
-
-function action(){
+function collect(){
  if(dead)return;
- let e=nearest(enemies,65);
- if(e){
-  e.hp-=25;
-  say("⚔️ Ты ударил врага!");
-  if(e.hp<=0){
-   enemies.splice(enemies.indexOf(e),1);
-   say("☠️ Враг побеждён!");
-  }
-  return;
+ let t=nearest(trees,3);
+ if(t){
+  t.alive=false;scene.remove(t.group);
+  inventory.wood+=3;say("+3 дерева");hud();return;
  }
- let o=nearest(objects,75);
- if(!o){say("Подойди ближе к ресурсу");return}
- o.alive=false;
- if(o.type==="tree"){bag.wood+=3;say("+3 дерева")}
- if(o.type==="stone"){bag.stone+=2;say("+2 камня")}
- if(o.type==="berry"){bag.berries+=2;say("+2 ягоды")}
- if(o.type==="water"){player.water=Math.min(100,player.water+25);say("+25 воды")}
- updateHUD();
+ let r=nearest(resources,3);
+ if(r){
+  r.alive=false;scene.remove(r.group);
+  if(r.type==="stone"){inventory.stone+=2;say("+2 камня")}
+  else{inventory.berries+=2;say("+2 ягоды")}
+  hud();return;
+ }
+ say("Подойди ближе к ресурсу");
 }
-
+function attack(){
+ if(dead||attackCooldown>0)return;
+ attackCooldown=.6;
+ const z=nearest(zombies,3.3);
+ if(z){
+  z.hp-=50;
+  say("Удар! Зомби получил урон");
+  if(z.hp<=0){
+   scene.remove(z.group);
+   zombies.splice(zombies.indexOf(z),1);
+   say("Зомби уничтожен!");
+  }
+ }else say("Враг слишком далеко");
+}
 function eat(){
- if(bag.berries<=0){say("Нет еды! Найди ягоды");return}
- bag.berries--;player.food=Math.min(100,player.food+25);
- say("Ты поел");updateHUD();
+ if(inventory.berries>0){
+  inventory.berries--;
+  food=Math.min(100,food+25);
+  say("Ты съел ягоды");
+ }else say("Нет еды!");
+ hud();
 }
-function drink(){
- player.water=Math.min(100,player.water+20);
- say("Ты утолил жажду");updateHUD();
-}
-
 function save(){
- localStorage.setItem("lastSurvivor",JSON.stringify({
-  player,bag,objects,enemies,day,clock
+ localStorage.setItem("survival3d",JSON.stringify({
+  x:player.position.x,z:player.position.z,hp,food,water,day,inventory
  }));
- say("Игра сохранена!");
+ say("Сохранение выполнено");
 }
 function load(){
  try{
-  let s=JSON.parse(localStorage.getItem("lastSurvivor"));
+  const s=JSON.parse(localStorage.getItem("survival3d"));
   if(!s)return;
-  player=s.player;bag=s.bag;objects=s.objects;
-  enemies=s.enemies;day=s.day;clock=s.clock;
+  player.position.set(s.x,0,s.z);
+  hp=s.hp;food=s.food;water=s.water;day=s.day;
+  Object.assign(inventory,s.inventory);
  }catch(e){}
+ hud();
 }
 
-let last=0;
-function loop(time){
- let dt=Math.min((time-last)/1000,0.05)||0;
- last=time;
- if(started&&!dead){
-  let dx=joy.x,dy=joy.y;
-  if(keys.left)dx=-1;
-  if(keys.right)dx=1;
-  if(keys.up)dy=-1;
-  if(keys.down)dy=1;
-  let len=Math.hypot(dx,dy);
-  if(len>0){
-   player.x+=dx/Math.max(1,len)*170*dt;
-   player.y+=dy/Math.max(1,len)*170*dt;
-  }
-  player.x=Math.max(45,Math.min(world.w-45,player.x));
-  player.y=Math.max(45,Math.min(world.h-45,player.y));
-
-  clock+=dt;
-  if(clock>60){clock=0;day++}
-  player.food=Math.max(0,player.food-dt*.18);
-  player.water=Math.max(0,player.water-dt*.27);
-  if(player.food===0||player.water===0)
-   player.hp=Math.max(0,player.hp-dt*3);
-
-  for(let e of enemies){
-   let d=Math.hypot(player.x-e.x,player.y-e.y);
-   if(d<350&&d>25){
-    e.x+=(player.x-e.x)/d*48*dt;
-    e.y+=(player.y-e.y)/d*48*dt;
-   }
-   if(d<32)player.hp=Math.max(0,player.hp-dt*8);
-  }
-  if(player.hp<=0){
-   dead=true;say("☠️ ТЫ ПОГИБ. Обнови страницу для новой игры.");
-  }
-  if(messageTimer>0){
-   messageTimer-=dt;
-   if(messageTimer<=0)document.getElementById("message").textContent="";
-  }
-  updateHUD();
- }
- draw();
- requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);
-
-// Джойстик
 const joyEl=document.getElementById("joy");
 const stick=document.getElementById("stick");
-let activePointer=null;
-function moveJoy(e){
- let r=joyEl.getBoundingClientRect();
- let x=e.clientX-(r.left+r.width/2);
- let y=e.clientY-(r.top+r.height/2);
- let d=Math.hypot(x,y),max=43;
- if(d>max){x=x/d*max;y=y/d*max}
- joy.x=x/max;joy.y=y/max;
- stick.style.left=(36+x)+"px";
- stick.style.top=(36+y)+"px";
+let pointer=null;
+function joyMove(e){
+ const r=joyEl.getBoundingClientRect();
+ let x=e.clientX-r.left-r.width/2;
+ let y=e.clientY-r.top-r.height/2;
+ const d=Math.hypot(x,y),max=43;
+ if(d>max){x*=max/d;y*=max/d}
+ joystick.x=x/max;
+ joystick.y=y/max;
+ stick.style.left=36+x+"px";
+ stick.style.top=36+y+"px";
 }
-joyEl.addEventListener("pointerdown",e=>{
- activePointer=e.pointerId;
- joyEl.setPointerCapture(e.pointerId);
- moveJoy(e);
-});
-joyEl.addEventListener("pointermove",e=>{
- if(e.pointerId===activePointer)moveJoy(e);
-});
-function stopJoy(){
- activePointer=null;joy.x=0;joy.y=0;
+function joyStop(){
+ pointer=null;joystick.x=0;joystick.y=0;
  stick.style.left="36px";stick.style.top="36px";
 }
-joyEl.addEventListener("pointerup",stopJoy);
-joyEl.addEventListener("pointercancel",stopJoy);
+joyEl.addEventListener("pointerdown",e=>{
+ pointer=e.pointerId;
+ joyEl.setPointerCapture(e.pointerId);
+ joyMove(e);
+});
+joyEl.addEventListener("pointermove",e=>{
+ if(e.pointerId===pointer)joyMove(e);
+});
+joyEl.addEventListener("pointerup",joyStop);
+joyEl.addEventListener("pointercancel",joyStop);
 
-document.getElementById("action").onclick=action;
+document.getElementById("attack").onclick=attack;
+document.getElementById("collect").onclick=collect;
 document.getElementById("eat").onclick=eat;
-document.getElementById("drink").onclick=drink;
 document.getElementById("save").onclick=save;
+
 document.getElementById("start").onclick=()=>{
- load();started=true;
- document.getElementById("menu").classList.add("hidden");
- say("Выживай! Собирай ресурсы.");
- updateHUD();
+ load();
+ running=true;
+ document.getElementById("menu").style.display="none";
+ say("Выживай!");
 };
+
+const cameraOffset=new THREE.Vector3(0,6,9);
+function animate(time){
+ requestAnimationFrame(animate);
+ const dt=Math.min((time-last)/1000,.04);
+ last=time;
+
+ if(running&&!dead){
+  attackCooldown=Math.max(0,attackCooldown-dt);
+  const x=joystick.x,z=joystick.y;
+  moving=Math.hypot(x,z)>.12;
+  if(moving){
+   const angle=Math.atan2(x,z);
+   player.rotation.y=angle;
+   const speed=5.5;
+   player.position.x+=Math.sin(angle)*speed*dt;
+   player.position.z+=Math.cos(angle)*speed*dt;
+   player.position.x=THREE.MathUtils.clamp(player.position.x,-95,95);
+   player.position.z=THREE.MathUtils.clamp(player.position.z,-95,95);
+  }
+  legs.forEach((l,i)=>{
+   l.rotation.x=moving?Math.sin(time*.012+i*Math.PI)*.65:0;
+  });
+
+  elapsed+=dt;
+  if(elapsed>60){elapsed=0;day++}
+  food=Math.max(0,food-dt*.12);
+  water=Math.max(0,water-dt*.18);
+  if(food===0||water===0)hp=Math.max(0,hp-dt*2);
+
+  for(const z of zombies){
+   const dx=player.position.x-z.x;
+   const dz=player.position.z-z.z;
+   const d=Math.hypot(dx,dz);
+   if(d<25&&d>1.3){
+    z.x+=dx/d*1.6*dt;
+    z.z+=dz/d*1.6*dt;
+    z.group.position.set(z.x,0,z.z);
+    z.group.rotation.y=Math.atan2(dx,dz);
+   }
+   if(d<1.4){
+    z.attack+=dt;
+    if(z.attack>1){
+     hp=Math.max(0,hp-7);
+     z.attack=0;
+     say("Зомби атакует!");
+    }
+   }
+  }
+  if(hp<=0){
+   dead=true;
+   say("ТЫ ПОГИБ! Обнови страницу.");
+  }
+  hud();
+ }
+
+ const target=new THREE.Vector3(player.position.x,1,player.position.z);
+ const desired=target.clone().add(cameraOffset.clone().applyAxisAngle(
+  new THREE.Vector3(0,1,0),player.rotation.y
+ ));
+ camera.position.lerp(desired,.09);
+ camera.lookAt(target);
+ renderer.render(scene,camera);
+}
+requestAnimationFrame(animate);
+
+addEventListener("resize",()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
 </script>
 </body>
 </html>
